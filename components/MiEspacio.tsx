@@ -10,7 +10,7 @@ import Relleno from "./Relleno";
 type Pestana = "inicio" | "proceso" | "membresia" | "escucha" | "materiales" | "perfil";
 
 const campo =
-  "w-full rounded-lg border border-oscuro/20 bg-white px-3 py-2 text-base text-texto focus:border-azul focus:outline-none focus:ring-2 focus:ring-azul/30";
+  "min-h-11 w-full rounded-lg border border-oscuro/20 bg-white px-3 py-2 text-base text-texto focus:border-azul focus:outline-none focus:ring-2 focus:ring-azul/30";
 const etiqueta = "flex flex-col gap-1 text-sm font-semibold text-oscuro";
 
 // ---- DATOS DE EJEMPLO (Fase 0). En la Fase 2 vendrán de Supabase. ----
@@ -178,7 +178,7 @@ export default function MiEspacio({
             className={
               pestana === p
                 ? "rounded-full bg-azul px-4 py-2 text-sm font-semibold text-white"
-                : "rounded-full border border-azul px-4 py-2 text-sm font-semibold text-azul hover:bg-azul hover:text-white"
+                : "rounded-full border border-azul min-h-11 px-4 py-2 text-sm font-semibold text-azul hover:bg-azul hover:text-white"
             }
           >
             {t.pestanas[p]}

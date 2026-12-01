@@ -39,7 +39,7 @@ export default function CrisisButton({
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
-        className="whitespace-nowrap rounded-full bg-naranja px-3 py-1.5 text-xs font-semibold text-oscuro shadow-sm hover:bg-turquesa"
+        className="relative whitespace-nowrap rounded-full bg-naranja px-3 py-1.5 after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] text-xs font-semibold text-oscuro shadow-sm hover:bg-turquesa"
       >
         {t.boton}
       </button>
@@ -60,7 +60,7 @@ export default function CrisisButton({
             <select
               value={codigo}
               onChange={(e) => setCodigo(e.target.value)}
-              className="rounded-lg border border-oscuro/20 bg-white px-3 py-2 text-base font-normal"
+              className="min-h-11 rounded-lg border border-oscuro/20 bg-white px-3 py-2 text-base font-normal"
             >
               <option value="">{t.elegirPais}</option>
               <optgroup label={t.principales}>

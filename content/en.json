@@ -709,7 +709,8 @@
           "linea": "",
           "boton": "Download"
         }
-      ]
+      ],
+      "verEnRecursos": "See in Resources"
     },
     "evento": {
       "titulo": "Next event",

@@ -107,7 +107,7 @@ export default async function PerfilProfesional({
               <li key={id}>
                 <Link
                   href={`/${lang}/temas/${id}`}
-                  className="block rounded-full bg-turquesa/15 px-3 py-1 text-sm font-medium text-oscuro hover:bg-azul hover:text-white"
+                  className="block rounded-full bg-turquesa/15 px-3 py-2 text-sm font-medium text-oscuro hover:bg-azul hover:text-white"
                 >
                   {t.especialidades[id]}
                 </Link>

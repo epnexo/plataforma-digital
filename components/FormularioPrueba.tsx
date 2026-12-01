@@ -11,7 +11,7 @@ export type CampoFormulario = {
 };
 
 const campo =
-  "w-full rounded-lg border border-oscuro/20 bg-white px-3 py-2 text-base text-texto focus:border-azul focus:outline-none focus:ring-2 focus:ring-azul/30";
+  "min-h-11 w-full rounded-lg border border-oscuro/20 bg-white px-3 py-2 text-base text-texto focus:border-azul focus:outline-none focus:ring-2 focus:ring-azul/30";
 
 // Formulario de la Fase 0: se ve y se puede completar, pero NO guarda ni envía nada.
 // En la Fase 2 se conecta a Supabase.

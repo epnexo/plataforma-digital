@@ -52,8 +52,8 @@ export default function RecursosLista({
             onClick={() => setFiltro(p.id)}
             className={
               filtro === p.id
-                ? "rounded-full bg-azul px-5 py-2 text-sm font-semibold text-white"
-                : "rounded-full border border-azul px-5 py-2 text-sm font-semibold text-azul hover:bg-azul hover:text-white"
+                ? "rounded-full bg-azul min-h-11 px-5 py-2 text-sm font-semibold text-white"
+                : "rounded-full border border-azul min-h-11 px-5 py-2 text-sm font-semibold text-azul hover:bg-azul hover:text-white"
             }
           >
             {p.texto}
@@ -70,7 +70,7 @@ export default function RecursosLista({
             <span className="w-fit rounded-full bg-turquesa/20 px-3 py-1 text-xs font-bold uppercase text-oscuro">
               {tipos[t.tipo]}
             </span>
-            <h3 className="text-lg font-bold text-oscuro">{t.titulo}</h3>
+            <h2 className="text-lg font-bold text-oscuro">{t.titulo}</h2>
             {t.linea && <p className="text-sm text-texto/80">{t.linea}</p>}
 
             {t.etiquetas.length > 0 && (

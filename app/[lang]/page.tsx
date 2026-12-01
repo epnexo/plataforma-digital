@@ -42,7 +42,7 @@ export default async function Home({
   return (
     <main>
       {/* 1. Portada: abre con la filosofía y la promesa */}
-      <section className="relative bg-gradient-to-br from-oscuro via-azul via-70% to-turquesa text-white">
+      <section className="relative bg-gradient-to-br from-oscuro to-azul text-white">
         {/* Foto de fondo (hero.jpg y hero-movil.jpg): si no está subida, queda el degradado */}
         <HeroFondo />
         <div className="relative mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center gap-6 px-4 py-20 text-center [text-shadow:0_1px_14px_rgb(15_61_76/0.6)]">
@@ -103,20 +103,20 @@ export default async function Home({
                   {paso.titulo}
                 </h3>
                 <p className="mt-2 text-texto/80">{paso.texto}</p>
-                <div className="mt-auto flex flex-col gap-2 pt-5 text-sm font-semibold">
+                <div className="mt-auto flex flex-col pt-3 text-sm font-semibold">
                   {destino.principal === "test" ? (
-                    <AbrirTestEnlace className={`${principal} self-start text-left`}>
+                    <AbrirTestEnlace className={`${principal} min-h-11 self-start text-left`}>
                       {accion.principal} →
                     </AbrirTestEnlace>
                   ) : (
-                    <Link href={`${base}${destino.principal}`} className={`${principal} self-start`}>
+                    <Link href={`${base}${destino.principal}`} className={`${principal} inline-flex min-h-11 items-center self-start`}>
                       {accion.principal} →
                     </Link>
                   )}
                   {destino.secundaria && accion.secundaria && (
                     <Link
                       href={`${base}${destino.secundaria}`}
-                      className="relative z-10 self-start text-texto/80 underline-offset-2 hover:text-azul hover:underline"
+                      className="relative z-10 inline-flex min-h-11 items-center self-start text-texto/80 underline-offset-2 hover:text-azul hover:underline"
                     >
                       {accion.secundaria}
                     </Link>
@@ -207,7 +207,7 @@ export default async function Home({
                   </AbrirTestButton>
                 ) : (
                   <Button href={`${base}/recursos`} variante="contorno" className="w-full">
-                    {item.boton}
+                    {i.recursos.verEnRecursos}
                   </Button>
                 )}
               </div>
@@ -250,7 +250,7 @@ export default async function Home({
               key={item.p}
               className="group rounded-xl bg-white p-5 shadow-sm open:shadow-md"
             >
-              <summary className="cursor-pointer list-none font-semibold text-oscuro marker:hidden hover:text-azul">
+              <summary className="-my-2.5 cursor-pointer list-none py-2.5 font-semibold text-oscuro marker:hidden hover:text-azul">
                 {item.p}
               </summary>
               <p className="mt-3 text-texto/80">{item.r}</p>
@@ -265,7 +265,7 @@ export default async function Home({
       </Seccion>
 
       {/* 10. Cierre */}
-      <section className="bg-gradient-to-br from-oscuro via-azul via-70% to-turquesa text-white">
+      <section className="bg-gradient-to-br from-oscuro to-azul text-white">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-4 py-16 text-center">
           <p className="font-editorial text-3xl sm:text-4xl">{t.marca.cierre}</p>
           <Button href={`${base}/agenda`} variante="acento">

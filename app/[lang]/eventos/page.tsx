@@ -41,7 +41,7 @@ export default async function Eventos({
 
       <Seccion fondo="suave" ancho="max-w-3xl">
         <article className="flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-oscuro to-azul p-8 text-white">
-          <p className="text-sm font-semibold uppercase tracking-widest opacity-80">
+          <p className="text-sm font-semibold uppercase tracking-widest">
             {e.primer}
           </p>
           <h2 className="font-editorial text-2xl sm:text-3xl">{ev.nombre}</h2>

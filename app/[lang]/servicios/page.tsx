@@ -138,7 +138,7 @@ export default async function Servicios({
       </Seccion>
 
       {/* 7. Cierre */}
-      <section className="bg-gradient-to-br from-oscuro via-azul via-70% to-turquesa text-white">
+      <section className="bg-gradient-to-br from-oscuro to-azul text-white">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-4 py-16 text-center">
           <p className="font-editorial text-2xl sm:text-3xl">{s.cierre.texto}</p>
           <div className="flex flex-col gap-3 sm:flex-row">

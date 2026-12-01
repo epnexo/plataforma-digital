@@ -7,7 +7,7 @@
 */
 @theme {
   --color-oscuro: #0f3d4c; /* azul petróleo oscuro (la "oscuridad"): títulos y fondos densos */
-  --color-azul: #1b7a8c; /* azul petróleo medio: color principal de botones y enlaces */
+  --color-azul: #176f81; /* azul petróleo medio: color principal de botones y enlaces */
   --color-turquesa: #3cc1b0; /* turquesa luminoso (la "luz") */
   --color-naranja: #ff8f5a; /* acento cálido */
   --color-fondo: #fff6ee; /* crema suave de fondo */
@@ -30,6 +30,29 @@ body {
   background: var(--color-fondo);
   color: var(--color-texto);
   font-family: var(--font-sans);
+}
+
+/* Lectura cómoda: renglones de unas 75 letras como máximo, títulos equilibrados
+   y párrafos que no terminan en una palabra suelta. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
+  main p {
+    max-width: 55ch;
+  }
+  main p.text-center,
+  main .text-center p {
+    margin-inline: auto;
+  }
 }
 
 /* Todo lo que se puede pulsar muestra la manita y cambia de color con suavidad. */

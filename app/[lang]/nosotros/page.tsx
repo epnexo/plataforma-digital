@@ -45,9 +45,9 @@ export default async function Nosotros({
       </Seccion>
 
       {/* 2. Manifiesto: bloque visual con mucho espacio */}
-      <section className="bg-gradient-to-br from-oscuro via-azul via-70% to-turquesa text-white">
+      <section className="bg-gradient-to-br from-oscuro to-azul text-white">
         <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:py-28">
-          <h2 className="mb-8 text-sm font-semibold uppercase tracking-widest opacity-80">
+          <h2 className="mb-8 text-sm font-semibold uppercase tracking-widest opacity-90">
             {n.manifiesto.titulo}
           </h2>
           <p className="font-editorial text-xl leading-relaxed sm:text-2xl">
@@ -106,7 +106,7 @@ export default async function Nosotros({
           {n.valores.items.map((valor) => (
             <li
               key={valor}
-              className="rounded-full bg-gradient-to-r from-azul to-turquesa px-6 py-3 font-semibold text-white"
+              className="rounded-full bg-gradient-to-r from-oscuro to-azul px-6 py-3 font-semibold text-white"
             >
               {valor}
             </li>

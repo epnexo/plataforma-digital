@@ -34,7 +34,7 @@ export function Avatar({
     .join("");
   return (
     <div
-      className="flex items-center justify-center rounded-full bg-gradient-to-br from-azul to-turquesa font-bold text-white"
+      className="flex items-center justify-center rounded-full bg-gradient-to-br from-oscuro to-azul font-bold text-white"
       style={{ width: tamano, height: tamano, fontSize: tamano / 3.5 }}
       aria-hidden="true"
     >
@@ -74,7 +74,7 @@ export default function ProfessionalCard({
           <li key={id}>
             <Link
               href={`${base}/temas/${id}`}
-              className="block rounded-full bg-turquesa/15 px-3 py-1 text-xs font-medium text-oscuro hover:bg-azul hover:text-white"
+              className="block rounded-full bg-turquesa/15 px-3 py-2 text-xs font-medium text-oscuro hover:bg-azul hover:text-white"
             >
               {t.etiquetas[id]}
             </Link>

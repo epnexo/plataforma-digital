@@ -59,8 +59,8 @@ export default function Tarifas({
             aria-pressed={region === r}
             className={
               region === r
-                ? "rounded-full bg-azul px-5 py-2 text-sm font-semibold text-white"
-                : "rounded-full border border-azul px-5 py-2 text-sm font-semibold text-azul hover:bg-azul hover:text-white"
+                ? "rounded-full bg-azul min-h-11 px-5 py-2 text-sm font-semibold text-white"
+                : "rounded-full border border-azul min-h-11 px-5 py-2 text-sm font-semibold text-azul hover:bg-azul hover:text-white"
             }
           >
             {t.regiones[r]}

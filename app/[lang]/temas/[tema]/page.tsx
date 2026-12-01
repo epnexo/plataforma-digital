@@ -39,14 +39,14 @@ export default async function Tema({
 
   return (
     <main>
-      <section className="bg-gradient-to-br from-oscuro via-azul via-70% to-turquesa text-white">
+      <section className="bg-gradient-to-br from-oscuro to-azul text-white">
         <div className="mx-auto max-w-3xl px-4 py-14 text-center sm:py-20">
           <Link href={`/${lang}`} className="text-sm font-semibold text-white/90 hover:text-turquesa hover:underline">
             ← {c.volver}
           </Link>
           <p className="mt-6 text-sm font-bold uppercase tracking-wide opacity-90">{c.titulo}</p>
           <h1 className="mt-2 font-editorial text-4xl sm:text-5xl">{t.especialidades[id]}</h1>
-          <p className="mx-auto mt-5 max-w-3xl text-base opacity-95 sm:text-lg">{contenido.descripcion}</p>
+          <p className="mx-auto mt-5 max-w-[58ch] text-base opacity-95 sm:text-lg">{contenido.descripcion}</p>
         </div>
       </section>
 

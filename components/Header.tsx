@@ -38,7 +38,7 @@ export default function Header({
         <Link
           href={`/${lang}`}
           aria-label={t.encabezado.irInicio}
-          className="text-lg font-bold tracking-tight text-oscuro hover:text-azul"
+          className="inline-flex min-h-11 items-center text-lg font-bold tracking-tight text-oscuro hover:text-azul"
         >
           {site.name}
         </Link>
@@ -79,7 +79,7 @@ export default function Header({
             aria-expanded={abierto}
             aria-controls="menu-movil"
             aria-label={abierto ? t.encabezado.cerrarMenu : t.encabezado.abrirMenu}
-            className="rounded-lg p-2 text-oscuro hover:bg-azul hover:text-white xl:hidden"
+            className="rounded-lg p-2.5 text-oscuro hover:bg-azul hover:text-white xl:hidden"
           >
             <svg
               width="24"
@@ -111,7 +111,7 @@ export default function Header({
               key={item.href}
               href={item.href}
               onClick={cerrar}
-              className="rounded-lg px-3 py-2 font-medium text-texto hover:bg-azul hover:text-white"
+              className="rounded-lg px-3 py-2.5 font-medium text-texto hover:bg-azul hover:text-white"
             >
               {item.texto}
             </Link>
@@ -119,7 +119,7 @@ export default function Header({
           <Link
             href={`/${lang}/mi-espacio`}
             onClick={cerrar}
-            className="rounded-lg px-3 py-2 font-medium text-azul hover:bg-azul hover:text-white"
+            className="rounded-lg px-3 py-2.5 font-medium text-azul hover:bg-azul hover:text-white"
           >
             {t.encabezado.miEspacio}
           </Link>

@@ -28,7 +28,7 @@ type Datos = {
 };
 
 const campo =
-  "w-full rounded-lg border border-oscuro/20 bg-white px-3 py-2 text-base text-texto focus:border-azul focus:outline-none focus:ring-2 focus:ring-azul/30";
+  "min-h-11 w-full rounded-lg border border-oscuro/20 bg-white px-3 py-2 text-base text-texto focus:border-azul focus:outline-none focus:ring-2 focus:ring-azul/30";
 const etiqueta = "flex flex-col gap-1 text-sm font-semibold text-oscuro";
 
 function esEnlace(valor: string) {

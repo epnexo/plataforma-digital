@@ -95,7 +95,7 @@ export default function ChequeoTema({
                   setMarcadas((prev) => prev.map((v, i) => (i === n ? e.target.checked : v)));
                   setResultado(null);
                 }}
-                className="mt-1 h-5 w-5 shrink-0 accent-[#1b7a8c]"
+                className="mt-1 h-5 w-5 shrink-0 accent-azul"
               />
               <span className="text-texto">{p}</span>
             </label>
