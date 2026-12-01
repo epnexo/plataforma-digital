@@ -1,18 +1,24 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDictionary, isLocale } from "@/lib/i18n";
-import Foto from "@/components/Foto";
+import { getDictionary, isLocale, sinPendientes } from "@/lib/i18n";
 import HeroFondo from "@/components/HeroFondo";
 import Button from "@/components/Button";
+import Tarifas from "@/components/Tarifas";
 import AbrirTestButton from "@/components/AbrirTestButton";
 import AbrirTestEnlace from "@/components/AbrirTestEnlace";
-import Relleno from "@/components/Relleno";
 import Seccion from "@/components/Seccion";
 import ProfessionalCard from "@/components/ProfessionalCard";
 import { profesionales } from "@/config/profesionales";
+import { recursos } from "@/config/recursos";
+import { site } from "@/config/site";
+import { fotoExiste } from "@/lib/fotos";
+import { formato } from "@/lib/formato";
+import { metadatos } from "@/lib/metadata";
 
 // Página de inicio (esquema 6.1). Las fotos las sube Juan Pablo a
-// /public/images/inicio/: mientras tanto se usan fondos de color.
+// /public/images/inicio/ y /public/images/nosotros/.
 
 // A qué parte de Servicios lleva cada frase (en el mismo orden del texto).
 const anclasServicios = ["individual", "pareja", "familiar", "migrantes"];
@@ -22,8 +28,18 @@ const anclasServicios = ["individual", "pareja", "familiar", "migrantes"];
 const destinosPasos: { principal: "test" | string; secundaria?: string }[] = [
   { principal: "test", secundaria: "/agenda#escucha" },
   { principal: "/agenda" },
-  { principal: "/servicios#tarifas", secundaria: "/mi-espacio" },
+  { principal: "/servicios#tarifas" },
 ];
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  return metadatos(lang, "", undefined, getDictionary(lang).marca.promesa);
+}
 
 export default async function Home({
   params,
@@ -35,41 +51,139 @@ export default async function Home({
   const t = getDictionary(lang);
   const i = t.inicio;
   const base = `/${lang}`;
+  const profesional = profesionales[0];
+  const persona = t.profesionales[profesional.id];
+  // El precio sale de config/site.ts: no se escribe a mano.
+  const { currency, first } = site.prices.CO;
+  const datos = [
+    ...i.datos,
+    {
+      titulo: i.acompanamos.desde.replace("{precio}", `${currency} ${formato(first, lang)}`),
+      texto: i.acompanamos.desdeNota,
+    },
+  ];
   // Las 4 preguntas más importantes, tomadas de la lista completa (content "faq.items"):
   // solo para problemas graves, cómo son las sesiones, primera cita y urgencias.
   const faqDestacadas = [0, 1, 3, 11].map((n) => t.faq.items[n]);
 
   return (
     <main>
-      {/* 1. Portada: abre con la filosofía y la promesa */}
+      {/* 1. Portada: la promesa y la persona que acompaña, en la primera pantalla */}
       <section className="relative bg-gradient-to-br from-oscuro to-azul text-white">
         {/* Foto de fondo (hero.jpg y hero-movil.jpg): si no está subida, queda el degradado */}
         <HeroFondo />
-        <div className="relative mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center gap-6 px-4 py-20 text-center [text-shadow:0_1px_14px_rgb(15_61_76/0.6)]">
-          <h1 className="font-editorial text-4xl leading-tight sm:text-6xl">
-            {t.marca.filosofia}
-          </h1>
-          <p className="max-w-2xl text-lg opacity-95 sm:text-xl">{t.marca.promesa}</p>
-          <p className="text-base font-medium opacity-90">{i.hero.apoyo}</p>
-          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
-            <Button href={`${base}/agenda`} variante="acento">
-              {i.hero.botonPrincipal}
-            </Button>
-            <AbrirTestButton variante="contornoClaro">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:min-h-[34rem] lg:grid-cols-[1.4fr_1fr]">
+          <div className="flex flex-col items-start gap-5 [text-shadow:0_1px_14px_rgb(15_61_76/0.7)]">
+            <h1 className="font-editorial text-4xl leading-tight sm:text-5xl lg:text-6xl">
+              {t.marca.filosofia}
+            </h1>
+            <p className="max-w-xl text-lg sm:text-xl">{t.marca.promesa}</p>
+            <p className="font-medium">{i.hero.apoyo}</p>
+            <div className="mt-2 flex w-full flex-col gap-3 [text-shadow:none] sm:w-auto sm:flex-row">
+              <Button href={`${base}/agenda`} variante="acento">
+                {i.hero.botonPrincipal}
+              </Button>
+              <Button href={`${base}/agenda#escucha`} variante="contornoClaro">
+                {i.hero.escucha}
+              </Button>
+            </div>
+            <AbrirTestEnlace className="min-h-11 text-left font-semibold underline underline-offset-4">
               {i.hero.botonSecundario}
-            </AbrirTestButton>
+            </AbrirTestEnlace>
           </div>
+
+          <Link
+            href={`${base}/nosotros/${profesional.id}`}
+            className="group mx-auto flex w-full max-w-sm items-center gap-4 rounded-2xl bg-fondo p-4 text-texto shadow-xl lg:flex-col lg:gap-5 lg:p-6 lg:text-center"
+          >
+            {fotoExiste(profesional.foto) && (
+              <Image
+                src={profesional.foto}
+                alt={persona.nombre}
+                width={700}
+                height={700}
+                priority
+                sizes="(min-width: 1024px) 18rem, 6rem"
+                className="h-24 w-24 shrink-0 rounded-full object-cover lg:h-64 lg:w-64"
+              />
+            )}
+            <span className="flex flex-col">
+              <span className="font-editorial text-2xl text-oscuro group-hover:text-azul">
+                {persona.nombre}
+              </span>
+              <span className="text-sm font-medium text-azul">{persona.cargo}</span>
+              <span className="mt-1 text-sm text-texto/80">{t.perfil.registro}</span>
+            </span>
+          </Link>
         </div>
       </section>
 
-      {/* 2. ¿Te suena alguna de estas frases? */}
-      <Seccion titulo={i.frases.titulo}>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Datos para decidir */}
+      <section className="border-b border-oscuro/10 bg-white">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-6 px-4 py-8 lg:grid-cols-4">
+          {datos.map((dato) => (
+            <li key={dato.titulo}>
+              <p className="font-editorial text-lg text-oscuro">{dato.titulo}</p>
+              <p className="text-sm text-texto/80">{dato.texto}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 2. En qué te acompañamos, con los precios al lado */}
+      <Seccion>
+        <div className="grid items-start gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <h2 className="mb-2 font-editorial text-3xl text-oscuro">{i.acompanamos.titulo}</h2>
+            <ul>
+              {i.acompanamos.items.map((item, n) => (
+                <li key={item.titulo} className="border-b border-oscuro/15">
+                  <Link
+                    href={`${base}/servicios#${anclasServicios[n]}`}
+                    className="group flex items-center justify-between gap-4 py-5"
+                  >
+                    <span className="flex flex-col gap-1">
+                      <span className="text-lg font-bold text-oscuro group-hover:text-azul">
+                        {item.titulo}
+                      </span>
+                      {item.subtitulo && (
+                        <span className="text-sm font-medium text-azul">{item.subtitulo}</span>
+                      )}
+                      <span className="text-texto/80">“{item.linea}”</span>
+                    </span>
+                    <span className="shrink-0 font-semibold text-azul group-hover:underline">
+                      {i.acompanamos.ver}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div id="precios" className="scroll-mt-24">
+            <h2 className="mb-4 text-center font-editorial text-2xl text-oscuro">
+              {i.acompanamos.precios}
+            </h2>
+            <Tarifas
+              lang={lang}
+              precios={site.prices}
+              t={t.servicios.tarifas}
+              inicial={lang === "en" ? "OTROS" : "CO"}
+            />
+            <div className="mt-5 text-center">
+              <Button href={`${base}/agenda`}>{i.hero.botonPrincipal}</Button>
+            </div>
+          </div>
+        </div>
+      </Seccion>
+
+      {/* 3. ¿Te suena alguna de estas frases? */}
+      <Seccion titulo={i.frases.titulo} fondo="suave" ancho="max-w-3xl">
+        <ul className="border-t border-oscuro/15">
           {i.frases.items.map((frase, n) => (
-            <li key={frase}>
+            <li key={frase} className="border-b border-oscuro/15">
               <Link
                 href={`${base}/servicios#${anclasServicios[n]}`}
-                className="flex h-full items-center justify-center rounded-2xl bg-gradient-to-br from-oscuro to-azul p-6 text-center font-editorial text-xl text-white shadow-sm hover:from-azul hover:to-oscuro"
+                className="block py-4 text-center font-editorial text-xl text-oscuro hover:text-azul hover:underline sm:text-2xl"
               >
                 “{frase}”
               </Link>
@@ -82,7 +196,7 @@ export default async function Home({
       </Seccion>
 
       {/* 3. Cómo funciona */}
-      <Seccion titulo={i.comoFunciona.titulo} fondo="suave">
+      <Seccion titulo={i.comoFunciona.titulo}>
         <ol className="grid gap-6 md:grid-cols-3">
           {i.comoFunciona.pasos.map((paso, n) => {
             const accion = i.comoFunciona.acciones[n];
@@ -94,7 +208,7 @@ export default async function Home({
             return (
               <li
                 key={paso.titulo}
-                className="group relative flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-transparent transition hover:-translate-y-0.5 hover:shadow-md hover:ring-azul/40"
+                className="group relative flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-oscuro/10 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-azul/40"
               >
                 <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-azul text-lg font-bold text-white transition-colors group-hover:bg-naranja group-hover:text-oscuro">
                   {n + 1}
@@ -131,35 +245,6 @@ export default async function Home({
         </p>
       </Seccion>
 
-      {/* 4. En qué te acompañamos */}
-      <Seccion titulo={i.acompanamos.titulo}>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {i.acompanamos.items.map((item, n) => (
-            <li key={item.titulo}>
-              <Link
-                href={`${base}/servicios#${anclasServicios[n]}`}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-oscuro/10 bg-white shadow-sm hover:border-azul hover:shadow-md"
-              >
-                <Foto
-                  ruta={`/images/servicios/${anclasServicios[n]}.jpg`}
-                  alt={item.titulo}
-                  className="h-32"
-                />
-                <div className="flex flex-1 flex-col gap-1 p-5">
-                  <h3 className="text-lg font-bold text-oscuro group-hover:text-azul">
-                    {item.titulo}
-                  </h3>
-                  {item.subtitulo && (
-                    <p className="text-sm font-medium text-azul">{item.subtitulo}</p>
-                  )}
-                  <p className="mt-1 text-sm text-texto/80">“{item.linea}”</p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Seccion>
-
       {/* 5. Temas que trabajamos */}
       <Seccion id="temas" titulo={i.temas.titulo} fondo="suave">
         <ul className="flex flex-wrap justify-center gap-3">
@@ -189,11 +274,17 @@ export default async function Home({
 
       {/* 7. Recursos gratuitos */}
       <Seccion titulo={i.recursos.titulo} fondo="suave">
-        <ul className="grid gap-4 md:grid-cols-3">
-          {i.recursos.items.map((item, n) => (
+        <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-4">
+          {i.recursos.items.map((item, n) => {
+            // Una guía sin su PDF todavía no se publica.
+            const recurso = recursos[n];
+            if (recurso.tipo === "guia" && !(recurso.archivo && fotoExiste(recurso.archivo))) {
+              return null;
+            }
+            return (
             <li
               key={item.titulo}
-              className="flex flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm"
+              className="flex w-full max-w-sm flex-col gap-3 rounded-2xl bg-white p-6 shadow-sm"
             >
               <span className="w-fit rounded-full bg-turquesa/20 px-3 py-1 text-xs font-bold uppercase text-oscuro">
                 {item.tipo}
@@ -212,11 +303,9 @@ export default async function Home({
                 )}
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
-        <p className="mt-4 text-center text-sm">
-          <Relleno texto={i.recursos.pendiente} />
-        </p>
         <div className="mt-6 text-center">
           <Button href={`${base}/recursos`}>{i.recursos.todos}</Button>
         </div>
@@ -229,7 +318,7 @@ export default async function Home({
           <p className="opacity-90">{i.evento.texto}</p>
           <p className="text-sm">
             <span className="font-semibold">{i.evento.etiquetaFecha}:</span>{" "}
-            <Relleno texto={i.evento.fecha} />
+            {sinPendientes(i.evento.fecha) || i.evento.porConfirmar}
             {" · "}
             <span className="font-semibold">{i.evento.etiquetaCosto}:</span>{" "}
             {i.evento.costo}

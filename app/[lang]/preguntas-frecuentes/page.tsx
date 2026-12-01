@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/lib/i18n";
-import { tituloPagina } from "@/lib/metadata";
+import { metadatosPagina } from "@/lib/metadata";
 import Relleno from "@/components/Relleno";
 import Seccion from "@/components/Seccion";
 
 export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return tituloPagina(params, (t) => t.nav.preguntas);
+  return metadatosPagina(params, "/preguntas-frecuentes", (t) => t.nav.preguntas, (t) => t.faq.items.slice(0, 3).map((i) => i.p).join(" "));
 }
 
 export default async function PreguntasFrecuentes({

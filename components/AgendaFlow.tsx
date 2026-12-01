@@ -17,7 +17,6 @@ type Datos = {
   pais: string; // código del país elegido (CO, AU, ES, US…)
   idioma: Locale;
   paraQuien: ParaQuien | "";
-  queTrae: string;
   menor: boolean;
   tutorNombre: string;
   tutorCorreo: string;
@@ -36,7 +35,7 @@ function esEnlace(valor: string) {
 }
 
 // Agenda tu primera cita (esquema 6.8): 1 datos · 2 pago · 3 horario.
-// Fase 0: los pasos se ven y se navegan, pero NO se guarda ningún dato ni se cobra.
+// Fase 0: los datos del paso 1 no se guardan. El calendario sí reserva y el pago es de prueba.
 export default function AgendaFlow({
   lang,
   t,
@@ -55,7 +54,6 @@ export default function AgendaFlow({
     pais: "",
     idioma: lang,
     paraQuien: "",
-    queTrae: "",
     menor: false,
     tutorNombre: "",
     tutorCorreo: "",
@@ -65,6 +63,7 @@ export default function AgendaFlow({
     cancelacion: false,
   });
   const [pagado, setPagado] = useState(false);
+  const [errorTel, setErrorTel] = useState(false);
   const inicioRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -183,17 +182,34 @@ export default function AgendaFlow({
                 className={campo}
               />
             </label>
-            <label className={etiqueta}>
-              {t.form.whatsapp}
-              <input
-                required
-                type="tel"
-                autoComplete="tel"
-                value={d.whatsapp}
-                onChange={(e) => set("whatsapp", e.target.value)}
-                className={campo}
-              />
-            </label>
+            <div className="flex flex-col gap-1">
+              <label className={etiqueta}>
+                {t.form.whatsapp}
+                <input
+                  required
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  // Dígitos, espacios, paréntesis y guiones, con "+" opcional: de 7 a 15 dígitos.
+                  pattern="\+?(?:[ \(\)\-]*[0-9]){7,15}[ \(\)\-]*"
+                  aria-invalid={errorTel}
+                  aria-describedby={errorTel ? "whatsapp-error" : undefined}
+                  value={d.whatsapp}
+                  onChange={(e) => {
+                    set("whatsapp", e.target.value);
+                    if (e.target.validity.valid) setErrorTel(false);
+                  }}
+                  onBlur={(e) => setErrorTel(e.target.value !== "" && !e.target.validity.valid)}
+                  onInvalid={() => setErrorTel(true)}
+                  className={campo}
+                />
+              </label>
+              {errorTel && (
+                <p id="whatsapp-error" role="alert" className="text-sm font-medium text-error">
+                  {t.form.whatsappError}
+                </p>
+              )}
+            </div>
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
@@ -260,19 +276,6 @@ export default function AgendaFlow({
               </label>
             ))}
           </fieldset>
-
-          <label className={etiqueta}>
-            <span>
-              {t.form.queTrae}{" "}
-              <span className="font-normal text-texto/70">{t.form.opcional}</span>
-            </span>
-            <textarea
-              rows={3}
-              value={d.queTrae}
-              onChange={(e) => set("queTrae", e.target.value)}
-              className={campo}
-            />
-          </label>
 
           <label className="flex items-start gap-3 text-sm">
             <input

@@ -22,6 +22,11 @@ export function isPlaceholder(value: string): boolean {
   return value.includes("[[");
 }
 
+// Quita los marcadores [[...]] de un texto: un dato pendiente no se muestra.
+export function sinPendientes(texto: string): string {
+  return texto.replace(/\s*\[\[[^\]]*\]\]/g, "").replace(/\s+([.,:;])/g, "$1").trim();
+}
+
 // Páginas del menú y páginas fuera del menú que ya existen como ruta.
 export const pageSlugs = [
   "aviso-de-privacidad",

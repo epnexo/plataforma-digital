@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { site } from "@/config/site";
 import { getDictionary, isLocale } from "@/lib/i18n";
-import { tituloPagina } from "@/lib/metadata";
+import { metadatosPagina } from "@/lib/metadata";
 import { whatsappHref } from "@/lib/whatsapp";
 import Button, { estilosBoton } from "@/components/Button";
 import Foto from "@/components/Foto";
@@ -13,7 +13,7 @@ import Tarifas from "@/components/Tarifas";
 const ids = ["individual", "pareja", "familiar", "migrantes"];
 
 export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return tituloPagina(params, (t) => t.nav.servicios);
+  return metadatosPagina(params, "/servicios", (t) => t.nav.servicios, (t) => t.servicios.intro.texto);
 }
 
 export default async function Servicios({
@@ -36,7 +36,12 @@ export default async function Servicios({
           <h1 className="font-editorial text-4xl text-oscuro sm:text-5xl">
             {s.intro.titulo}
           </h1>
-          <p className="mt-6 text-lg text-texto/80">{s.intro.texto}</p>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-texto/80">{s.intro.texto}</p>
+          <div className="mt-6">
+            <Button href="#tarifas" variante="contorno">
+              {s.intro.verPrecios}
+            </Button>
+          </div>
         </div>
       </Seccion>
 

@@ -5,6 +5,7 @@ import { profesionales } from "@/config/profesionales";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 import { Avatar } from "@/components/ProfessionalCard";
 import Button from "@/components/Button";
+import { metadatos } from "@/lib/metadata";
 import Relleno from "@/components/Relleno";
 
 export const dynamicParams = false;
@@ -23,7 +24,8 @@ export async function generateMetadata({
   const { lang, profesional } = await params;
   const p = profesionales.find((x) => x.id === profesional);
   if (!isLocale(lang) || !p) return {};
-  return { title: getDictionary(lang).profesionales[p.id].nombre };
+  const t = getDictionary(lang);
+  return metadatos(lang, `/nosotros/${p.id}`, t.profesionales[p.id].nombre, t.perfil.sobre);
 }
 
 type Fila = { titulo: string; lugar: string; anio: string };

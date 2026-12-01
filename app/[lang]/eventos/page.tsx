@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
-import { getDictionary, isLocale } from "@/lib/i18n";
-import { tituloPagina } from "@/lib/metadata";
+import { getDictionary, isLocale, sinPendientes } from "@/lib/i18n";
+import { metadatosPagina } from "@/lib/metadata";
+import { whatsappHref } from "@/lib/whatsapp";
+import { site } from "@/config/site";
 import { estilosBoton } from "@/components/Button";
-import FormularioPrueba, { type CampoFormulario } from "@/components/FormularioPrueba";
-import Relleno from "@/components/Relleno";
 import Seccion from "@/components/Seccion";
 
 export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return tituloPagina(params, (t) => t.nav.eventos);
+  return metadatosPagina(params, "/eventos", (t) => t.nav.eventos, (t) => t.eventos.texto);
 }
 
 export default async function Eventos({
@@ -21,12 +21,8 @@ export default async function Eventos({
   const e = t.eventos;
   const ev = t.inicio.evento; // el mismo evento que se ve en el Inicio
 
-  const campos: CampoFormulario[] = [
-    { id: "nombre", label: e.form.nombre, tipo: "text", requerido: true },
-    { id: "correo", label: e.form.correo, tipo: "email", requerido: true },
-    { id: "pais", label: e.form.pais, tipo: "text", requerido: true },
-    { id: "whatsapp", label: e.form.whatsapp, tipo: "tel", requerido: false },
-  ];
+  const mensaje = `${e.mensaje} ${ev.nombre}`;
+  const wa = whatsappHref(mensaje);
 
   return (
     <main>
@@ -35,7 +31,7 @@ export default async function Eventos({
           <h1 className="font-editorial text-3xl text-oscuro sm:text-5xl">
             {e.titulo}
           </h1>
-          <p className="mt-4 text-lg text-texto/80">{e.texto}</p>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-texto/80">{e.texto}</p>
         </div>
       </Seccion>
 
@@ -52,7 +48,7 @@ export default async function Eventos({
             </li>
             <li>
               <span className="font-semibold">{ev.etiquetaFecha}:</span>{" "}
-              <Relleno texto={ev.fecha} />
+              {sinPendientes(ev.fecha) || ev.porConfirmar}
             </li>
             <li>
               <span className="font-semibold">{ev.etiquetaCosto}:</span> {ev.costo}
@@ -67,14 +63,21 @@ export default async function Eventos({
       </Seccion>
 
       <Seccion titulo={e.inscripcionTitulo} ancho="max-w-xl">
-        <div id="inscripcion" className="scroll-mt-24">
-          <FormularioPrueba
-            campos={campos}
-            boton={e.form.boton}
-            opcional={e.form.opcional}
-            prueba={e.form.prueba}
-            enviado={e.form.enviado}
-          />
+        <div id="inscripcion" className="flex scroll-mt-24 flex-col items-center gap-5 text-center">
+          <p className="text-lg text-texto/80">{e.inscripcionTexto}</p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            {wa && (
+              <a href={wa} target="_blank" rel="noopener noreferrer" className={estilosBoton("principal")}>
+                {e.porWhatsapp}
+              </a>
+            )}
+            <a
+              href={`mailto:${site.email}?subject=${encodeURIComponent(mensaje)}`}
+              className={estilosBoton("contorno")}
+            >
+              {e.porCorreo}
+            </a>
+          </div>
         </div>
       </Seccion>
     </main>

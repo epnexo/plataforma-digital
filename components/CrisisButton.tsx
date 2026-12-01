@@ -39,7 +39,7 @@ export default function CrisisButton({
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
-        className="relative whitespace-nowrap rounded-full bg-naranja px-3 py-1.5 after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] text-xs font-semibold text-oscuro shadow-sm hover:bg-turquesa"
+        className="min-h-11 whitespace-nowrap rounded-full bg-naranja px-4 text-xs font-semibold text-oscuro shadow-sm hover:bg-turquesa"
       >
         {t.boton}
       </button>

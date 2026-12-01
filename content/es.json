@@ -235,7 +235,8 @@
   "servicios": {
     "intro": {
       "titulo": "Servicios",
-      "texto": "Todas nuestras sesiones son online, duran 50 minutos y puedes tomarlas desde donde estés."
+      "texto": "Todas nuestras sesiones son online, duran 50 minutos y puedes tomarlas desde donde estés.",
+      "verPrecios": "Ver precios"
     },
     "tipos": {
       "titulo": "Tipos de terapia",
@@ -282,7 +283,7 @@
         },
         {
           "titulo": "Membresía mensual",
-          "texto": "Después de tu primera cita, continúas tu proceso con 4 sesiones al mes o con 8 sesiones al mes. Incluye tu espacio de escucha breve (ver abajo) y el seguimiento en Mi espacio.",
+          "texto": "Después de tu primera cita, continúas tu proceso con 4 sesiones al mes o con 8 sesiones al mes. Incluye tu espacio de escucha breve (ver abajo).",
           "boton": ""
         }
       ]
@@ -304,7 +305,7 @@
     },
     "escucha": {
       "titulo": "Cuando necesitas hablar antes de tu próxima sesión",
-      "texto": "Si tienes una membresía activa, cuentas con 2 espacios de 10 minutos por semana, sin costo adicional, para comentar algo puntual o simplemente ser escuchado. No reemplazan tu sesión: son un apoyo entre sesiones. Los agendas desde Mi espacio. Si necesitas más, puedes adquirir espacios adicionales [[POR DEFINIR: precio]]."
+      "texto": "Si tienes una membresía activa, cuentas con 2 espacios de 10 minutos por semana, sin costo adicional, para comentar algo puntual o simplemente ser escuchado. No reemplazan tu sesión: son un apoyo entre sesiones. Si necesitas más, puedes adquirir espacios adicionales [[POR DEFINIR: precio]]."
     },
     "talleres": {
       "titulo": "Talleres y eventos",
@@ -320,7 +321,7 @@
   "agenda": {
     "titulo": "Agenda tu primera cita",
     "texto": "Tu primera cita es para conocernos: nos cuentas qué estás viviendo y definimos juntos por dónde empezar. Son 50 minutos, online, desde donde estés.",
-    "prueba": "Versión de prueba: por ahora no se guardan datos ni se cobra.",
+    "prueba": "Ten en cuenta: la hora que reserves en el calendario es real. El pago en línea está en modo de prueba y no se te cobra; escríbenos por WhatsApp para confirmar tu cita.",
     "paso": "Paso",
     "pasos": [
       "Tus datos",
@@ -349,7 +350,6 @@
         "familia": "En familia",
         "hijo": "Para mi hijo o hija adolescente"
       },
-      "queTrae": "En pocas palabras, ¿qué te trae?",
       "opcional": "(opcional)",
       "menor": "La persona que tendrá las sesiones es menor de 18 años",
       "tutorTitulo": "Datos de la madre, padre o tutor",
@@ -360,13 +360,14 @@
       "privacidad": "el aviso de privacidad",
       "consentimiento": "el consentimiento informado",
       "cancelacion": "la política de cancelación",
-      "continuar": "Continuar al pago"
+      "continuar": "Continuar al pago",
+      "whatsappError": "Escribe un número de WhatsApp válido, solo con números. Ejemplo: +57 300 123 4567."
     },
     "pago": {
       "titulo": "Paga tu primera cita",
       "precio": "Valor de tu primera cita",
       "boton": "Pagar con Stripe",
-      "nota": "Al terminar el pago volverás a esta página y verás la confirmación."
+      "nota": "Al terminar volverás a esta página. Guarda tu comprobante de pago."
     },
     "horario": {
       "titulo": "Elige tu horario",
@@ -383,8 +384,8 @@
       "whatsapp": "Escríbenos por WhatsApp"
     },
     "confirmacion": {
-      "titulo": "¡Gracias!",
-      "texto": "Revisa tu correo: ahí te llegan el recibo de Stripe y el enlace de Google Meet de tu cita. Si tienes dudas, escríbenos por WhatsApp."
+      "titulo": "Volviste de la página de pago",
+      "texto": "Esta página no puede comprobar el pago. Si lo completaste, guarda tu comprobante y escríbenos por WhatsApp para verificar tu cita."
     }
   },
   "recursos": {
@@ -436,16 +437,10 @@
     "formatoEtiqueta": "Formato",
     "formato": "En vivo por Facebook Live (fragmentos en Instagram y TikTok)",
     "inscripcionTitulo": "Inscríbete",
-    "form": {
-      "nombre": "Nombre",
-      "correo": "Correo",
-      "pais": "País",
-      "whatsapp": "WhatsApp",
-      "opcional": "(opcional)",
-      "boton": "Inscríbete",
-      "prueba": "Versión de prueba: por ahora no se guardan datos.",
-      "enviado": "Gracias. Esto es una versión de prueba: tu inscripción todavía no se guardó."
-    }
+    "inscripcionTexto": "Para inscribirte, envíanos un mensaje con tu nombre y tu país.",
+    "mensaje": "Hola, quiero inscribirme en el taller:",
+    "porCorreo": "Inscribirme por correo",
+    "porWhatsapp": "Inscribirme por WhatsApp"
   },
   "contacto": {
     "titulo": "¿Hablamos?",
@@ -453,15 +448,9 @@
     "whatsapp": "Escríbenos por WhatsApp",
     "correo": "Correo",
     "redes": "Redes",
-    "form": {
-      "titulo": "O déjanos un mensaje",
-      "nombre": "Nombre",
-      "correo": "Correo",
-      "mensaje": "Mensaje",
-      "opcional": "(opcional)",
-      "boton": "Enviar mensaje",
-      "prueba": "Versión de prueba: por ahora no se envían ni se guardan mensajes.",
-      "enviado": "Gracias. Esto es una versión de prueba: tu mensaje todavía no se envió."
+    "alternativa": {
+      "titulo": "Cómo escribirnos",
+      "texto": "Elige WhatsApp o correo. Los dos llegan directamente a nosotros."
     }
   },
   "faq": {
@@ -612,7 +601,8 @@
     "hero": {
       "apoyo": "Terapia psicológica online, desde donde estés.",
       "botonPrincipal": "Agenda tu primera cita",
-      "botonSecundario": "¿No sabes por dónde empezar? Haz el test"
+      "botonSecundario": "¿No sabes por dónde empezar? Haz el test",
+      "escucha": "Escucha gratuita de 10 min"
     },
     "frases": {
       "titulo": "¿Te suena alguna de estas frases?",
@@ -637,7 +627,7 @@
         },
         {
           "titulo": "Tu proceso.",
-          "texto": "Continúa con una membresía de 4 u 8 sesiones al mes, a tu ritmo, y sigue tu avance en Mi espacio."
+          "texto": "Continúa con una membresía de 4 u 8 sesiones al mes, a tu ritmo."
         }
       ],
       "acciones": [
@@ -677,7 +667,11 @@
           "subtitulo": "",
           "linea": "Estoy cumpliendo mi sueño y aun así me siento solo."
         }
-      ]
+      ],
+      "desde": "Desde {precio}",
+      "desdeNota": "Primera cita en Colombia",
+      "precios": "Precios claros",
+      "ver": "Ver"
     },
     "temas": {
       "titulo": "Temas que trabajamos"
@@ -720,7 +714,8 @@
       "fecha": "[[POR DEFINIR: entre el 23 y el 26 de diciembre]]",
       "etiquetaCosto": "Costo",
       "costo": "Gratis",
-      "boton": "Inscríbete"
+      "boton": "Inscríbete",
+      "porConfirmar": "Por confirmar"
     },
     "faq": {
       "titulo": "Preguntas frecuentes",
@@ -728,7 +723,21 @@
     },
     "cierre": {
       "boton": "Agenda tu primera cita"
-    }
+    },
+    "datos": [
+      {
+        "titulo": "50 minutos",
+        "texto": "Sesiones por videollamada"
+      },
+      {
+        "titulo": "Cognitivo-conductual",
+        "texto": "Explicada paso a paso"
+      },
+      {
+        "titulo": "Tu hora local",
+        "texto": "Horarios en tu zona"
+      }
+    ]
   },
   "especialidades": {
     "ansiedad": "Ansiedad",

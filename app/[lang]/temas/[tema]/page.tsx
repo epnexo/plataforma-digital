@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { profesionales, type EspecialidadId } from "@/config/profesionales";
 import { frasesCriticas } from "@/config/temas";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { metadatos } from "@/lib/metadata";
 import ChequeoTema from "@/components/ChequeoTema";
 
 export const dynamicParams = false;
@@ -22,7 +23,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, tema } = await params;
   if (!isLocale(lang) || !temas.includes(tema as EspecialidadId)) return {};
-  return { title: getDictionary(lang).especialidades[tema as EspecialidadId] };
+  const t = getDictionary(lang);
+  const id = tema as EspecialidadId;
+  return metadatos(lang, `/temas/${id}`, t.especialidades[id], t.temas.items[id].descripcion);
 }
 
 export default async function Tema({

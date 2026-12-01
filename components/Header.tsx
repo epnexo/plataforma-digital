@@ -5,6 +5,7 @@ import Link from "next/link";
 import { site } from "@/config/site";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import type { Pais } from "@/lib/paises";
+import Marca from "./Marca";
 import CrisisButton from "./CrisisButton";
 import LanguageSwitch from "./LanguageSwitch";
 
@@ -38,9 +39,11 @@ export default function Header({
         <Link
           href={`/${lang}`}
           aria-label={t.encabezado.irInicio}
-          className="inline-flex min-h-11 items-center text-lg font-bold tracking-tight text-oscuro hover:text-azul"
+          className="flex min-h-11 items-center gap-2 font-editorial text-xl text-oscuro hover:text-azul"
         >
-          {site.name}
+          <Marca />
+          {/* En pantallas muy angostas queda solo el isotipo. */}
+          <span className="hidden min-[400px]:inline">{site.name}</span>
         </Link>
 
         <nav className="hidden items-center gap-4 text-sm font-medium xl:flex">
@@ -61,12 +64,6 @@ export default function Header({
             <LanguageSwitch lang={lang} label={t.encabezado.idioma} />
           </div>
           <Link
-            href={`/${lang}/mi-espacio`}
-            className="hidden whitespace-nowrap rounded-full border border-azul px-3 py-2 text-sm font-semibold text-azul hover:bg-azul hover:text-white xl:block"
-          >
-            {t.encabezado.miEspacio}
-          </Link>
-          <Link
             href={`/${lang}/agenda`}
             className="hidden whitespace-nowrap rounded-full bg-azul px-3 py-2 text-sm font-semibold text-white hover:bg-oscuro xl:block"
           >
@@ -79,7 +76,7 @@ export default function Header({
             aria-expanded={abierto}
             aria-controls="menu-movil"
             aria-label={abierto ? t.encabezado.cerrarMenu : t.encabezado.abrirMenu}
-            className="rounded-lg p-2.5 text-oscuro hover:bg-azul hover:text-white xl:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-oscuro hover:bg-azul hover:text-white xl:hidden"
           >
             <svg
               width="24"
@@ -116,13 +113,6 @@ export default function Header({
               {item.texto}
             </Link>
           ))}
-          <Link
-            href={`/${lang}/mi-espacio`}
-            onClick={cerrar}
-            className="rounded-lg px-3 py-2.5 font-medium text-azul hover:bg-azul hover:text-white"
-          >
-            {t.encabezado.miEspacio}
-          </Link>
           <Link
             href={`/${lang}/agenda`}
             onClick={cerrar}

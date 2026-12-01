@@ -42,6 +42,8 @@ export default function Tarifas({
     { id: "member4", valor: p.member4 },
     { id: "member8", valor: p.member8 },
   ];
+  // Solo se muestran los precios que ya están definidos.
+  const definidas = filas.filter((f) => typeof f.valor === "number");
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -69,7 +71,7 @@ export default function Tarifas({
       </div>
 
       <dl className="divide-y divide-oscuro/10 overflow-hidden rounded-2xl border border-oscuro/10 bg-white shadow-sm">
-        {filas.map((fila) => (
+        {definidas.map((fila) => (
           <div
             key={fila.id}
             className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"

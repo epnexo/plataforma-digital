@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale } from "@/lib/i18n";
-import { tituloPagina } from "@/lib/metadata";
+import { metadatosPagina } from "@/lib/metadata";
 import { listaPaises } from "@/lib/paises";
 import { whatsappHref } from "@/lib/whatsapp";
 import AgendaFlow from "@/components/AgendaFlow";
 import RecuadroAgenda from "@/components/RecuadroAgenda";
 
 export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return tituloPagina(params, (t) => t.paginas.agenda);
+  return metadatosPagina(params, "/agenda", (t) => t.paginas.agenda, (t) => t.agenda.texto);
 }
 
 export default async function Agenda({
@@ -26,7 +26,7 @@ export default async function Agenda({
         <h1 className="font-editorial text-3xl text-oscuro sm:text-5xl">
           {a.titulo}
         </h1>
-        <p className="mt-4 text-lg text-texto/80">{a.texto}</p>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-texto/80">{a.texto}</p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">

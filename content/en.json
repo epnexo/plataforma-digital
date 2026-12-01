@@ -235,7 +235,8 @@
   "servicios": {
     "intro": {
       "titulo": "Services",
-      "texto": "All our sessions are online, last 50 minutes and you can take them from wherever you are."
+      "texto": "All our sessions are online, last 50 minutes and you can take them from wherever you are.",
+      "verPrecios": "See prices"
     },
     "tipos": {
       "titulo": "Types of therapy",
@@ -282,7 +283,7 @@
         },
         {
           "titulo": "Monthly membership",
-          "texto": "After your first session, you continue your process with 4 sessions a month or 8 sessions a month. It includes your brief listening space (see below) and progress tracking in My space.",
+          "texto": "After your first session, you continue your process with 4 sessions a month or 8 sessions a month. It includes your brief listening space (see below).",
           "boton": ""
         }
       ]
@@ -304,7 +305,7 @@
     },
     "escucha": {
       "titulo": "When you need to talk before your next session",
-      "texto": "If you have an active membership, you get 2 listening spaces of 10 minutes each week, at no extra cost, to share something specific or simply be heard. They don't replace your session: they are support between sessions. You book them from My space. If you need more, you can buy additional spaces [[POR DEFINIR: precio]]."
+      "texto": "If you have an active membership, you get 2 listening spaces of 10 minutes each week, at no extra cost, to share something specific or simply be heard. They don't replace your session: they are support between sessions. If you need more, you can buy additional spaces [[POR DEFINIR: precio]]."
     },
     "talleres": {
       "titulo": "Workshops and events",
@@ -320,7 +321,7 @@
   "agenda": {
     "titulo": "Book your first session",
     "texto": "Your first session is for getting to know each other: you tell us what you're going through and we decide together where to start. It's 50 minutes, online, from wherever you are.",
-    "prueba": "Test version: for now no data is saved and no payment is taken.",
+    "prueba": "Please note: the time you book in the calendar is real. Online payment is in test mode and you are not charged; message us on WhatsApp to confirm your session.",
     "paso": "Step",
     "pasos": [
       "Your details",
@@ -349,7 +350,6 @@
         "familia": "As a family",
         "hijo": "For my teenage son or daughter"
       },
-      "queTrae": "In a few words, what brings you here?",
       "opcional": "(optional)",
       "menor": "The person who will have the sessions is under 18",
       "tutorTitulo": "Parent or guardian details",
@@ -360,13 +360,14 @@
       "privacidad": "the privacy notice",
       "consentimiento": "the informed consent",
       "cancelacion": "the cancellation policy",
-      "continuar": "Continue to payment"
+      "continuar": "Continue to payment",
+      "whatsappError": "Enter a valid WhatsApp number, digits only. Example: +61 400 123 456."
     },
     "pago": {
       "titulo": "Pay for your first session",
       "precio": "Price of your first session",
       "boton": "Pay with Stripe",
-      "nota": "When the payment is done you'll come back to this page and see the confirmation."
+      "nota": "When you finish you will come back to this page. Keep your payment receipt."
     },
     "horario": {
       "titulo": "Choose your time",
@@ -383,8 +384,8 @@
       "whatsapp": "Message us on WhatsApp"
     },
     "confirmacion": {
-      "titulo": "Thank you!",
-      "texto": "Check your email: you'll receive the Stripe receipt and the Google Meet link for your session there. If you have questions, message us on WhatsApp."
+      "titulo": "You are back from the payment page",
+      "texto": "This page cannot verify the payment. If you completed it, keep your receipt and message us on WhatsApp to check your session."
     }
   },
   "recursos": {
@@ -436,16 +437,10 @@
     "formatoEtiqueta": "Format",
     "formato": "Live on Facebook Live (clips on Instagram and TikTok)",
     "inscripcionTitulo": "Sign up",
-    "form": {
-      "nombre": "Name",
-      "correo": "Email",
-      "pais": "Country",
-      "whatsapp": "WhatsApp",
-      "opcional": "(optional)",
-      "boton": "Sign up",
-      "prueba": "Test version: for now no data is saved.",
-      "enviado": "Thank you. This is a test version: your sign-up has not been saved yet."
-    }
+    "inscripcionTexto": "To sign up, send us a message with your name and country.",
+    "mensaje": "Hi, I want to sign up for the workshop:",
+    "porCorreo": "Sign up by email",
+    "porWhatsapp": "Sign up on WhatsApp"
   },
   "contacto": {
     "titulo": "Shall we talk?",
@@ -453,15 +448,9 @@
     "whatsapp": "Message us on WhatsApp",
     "correo": "Email",
     "redes": "Social media",
-    "form": {
-      "titulo": "Or leave us a message",
-      "nombre": "Name",
-      "correo": "Email",
-      "mensaje": "Message",
-      "opcional": "(optional)",
-      "boton": "Send message",
-      "prueba": "Test version: for now messages are not sent or saved.",
-      "enviado": "Thank you. This is a test version: your message has not been sent yet."
+    "alternativa": {
+      "titulo": "How to reach us",
+      "texto": "Choose WhatsApp or email. Both reach us directly."
     }
   },
   "faq": {
@@ -612,7 +601,8 @@
     "hero": {
       "apoyo": "Online psychological therapy, from wherever you are.",
       "botonPrincipal": "Book your first session",
-      "botonSecundario": "Not sure where to start? Take the test"
+      "botonSecundario": "Not sure where to start? Take the test",
+      "escucha": "Free 10-minute listening session"
     },
     "frases": {
       "titulo": "Does any of this sound familiar?",
@@ -637,7 +627,7 @@
         },
         {
           "titulo": "Your process.",
-          "texto": "Continue with a monthly membership of 4 or 8 sessions, at your own pace, and follow your progress in My space."
+          "texto": "Continue with a monthly membership of 4 or 8 sessions, at your own pace."
         }
       ],
       "acciones": [
@@ -677,7 +667,11 @@
           "subtitulo": "",
           "linea": "I'm living my dream and I still feel alone."
         }
-      ]
+      ],
+      "desde": "From {precio}",
+      "desdeNota": "First session in Colombia",
+      "precios": "Clear prices",
+      "ver": "View"
     },
     "temas": {
       "titulo": "Topics we work on"
@@ -720,7 +714,8 @@
       "fecha": "[[POR DEFINIR: entre el 23 y el 26 de diciembre]]",
       "etiquetaCosto": "Cost",
       "costo": "Free",
-      "boton": "Sign up"
+      "boton": "Sign up",
+      "porConfirmar": "To be announced"
     },
     "faq": {
       "titulo": "Frequently asked questions",
@@ -728,7 +723,21 @@
     },
     "cierre": {
       "boton": "Book your first session"
-    }
+    },
+    "datos": [
+      {
+        "titulo": "50 minutes",
+        "texto": "Sessions by video call"
+      },
+      {
+        "titulo": "Cognitive behavioural",
+        "texto": "Explained step by step"
+      },
+      {
+        "titulo": "Your local time",
+        "texto": "Times shown in your zone"
+      }
+    ]
   },
   "especialidades": {
     "ansiedad": "Anxiety",

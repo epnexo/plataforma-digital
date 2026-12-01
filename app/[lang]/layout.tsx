@@ -10,6 +10,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import TestModal from "@/components/TestModal";
 import { getTest } from "@/lib/test";
 import { listaPaises } from "@/lib/paises";
+import { urlSitio } from "@/lib/metadata";
 
 // Tipografía: Figtree para el texto y Young Serif para títulos y frases destacadas.
 // Next.js las descarga al construir el sitio y las sirve desde tu propio dominio.
@@ -35,6 +36,7 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   return {
+    metadataBase: new URL(urlSitio),
     // Inicio: solo el nombre. Las demás páginas: "Página · Nombre".
     title: { default: site.name, template: `%s · ${site.name}` },
     description: getDictionary(lang).marca.promesa,
@@ -51,10 +53,27 @@ export default async function LangLayout({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
+  // Datos estructurados: solo lo que ya es público en el sitio.
+  const organizacion = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    url: urlSitio,
+    email: site.email,
+    description: t.marca.promesa,
+    logo: `${urlSitio}/icon.svg`,
+    sameAs: [site.links.instagram, site.links.facebook],
+  };
 
   return (
     <html lang={lang} className={`${figtree.variable} ${youngSerif.variable}`}>
       <body className="flex min-h-screen flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizacion).replace(/</g, "\\u003c"),
+          }}
+        />
         <Header lang={lang} t={t} paises={listaPaises(lang)} />
         <div className="flex-1">{children}</div>
         <Footer lang={lang} t={t} />

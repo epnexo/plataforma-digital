@@ -3,7 +3,6 @@
 import { useState } from "react";
 import AbrirTestButton from "./AbrirTestButton";
 import { estilosBoton } from "./Button";
-import Relleno from "./Relleno";
 
 type Filtro = "todos" | "test" | "guia";
 
@@ -23,16 +22,14 @@ export default function RecursosLista({
   tarjetas,
   filtros,
   tipos,
-  pendiente,
 }: {
   tarjetas: TarjetaRecurso[];
   filtros: { todos: string; tests: string; guias: string };
   tipos: { test: string; guia: string };
-  pendiente: string;
 }) {
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const visibles = tarjetas.filter((t) => filtro === "todos" || t.tipo === filtro);
-  const hayPendientes = visibles.some((t) => t.tipo === "guia" && !t.descarga);
+  const hayGuias = tarjetas.some((t) => t.tipo === "guia");
 
   const pestanas: { id: Filtro; texto: string }[] = [
     { id: "todos", texto: filtros.todos },
@@ -42,6 +39,8 @@ export default function RecursosLista({
 
   return (
     <div>
+      <h2 className="sr-only">{filtros.todos}</h2>
+      {hayGuias && (
       <div className="mb-8 flex flex-wrap justify-center gap-2" role="tablist">
         {pestanas.map((p) => (
           <button
@@ -60,12 +59,13 @@ export default function RecursosLista({
           </button>
         ))}
       </div>
+      )}
 
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-4">
         {visibles.map((t) => (
           <li
             key={t.id}
-            className="flex flex-col gap-3 rounded-2xl border border-oscuro/10 bg-white p-6 shadow-sm"
+            className="flex w-full max-w-sm flex-col gap-3 rounded-2xl border border-oscuro/10 bg-white p-6"
           >
             <span className="w-fit rounded-full bg-turquesa/20 px-3 py-1 text-xs font-bold uppercase text-oscuro">
               {tipos[t.tipo]}
@@ -91,32 +91,16 @@ export default function RecursosLista({
                 <AbrirTestButton variante="contorno" className="w-full">
                   {t.boton}
                 </AbrirTestButton>
-              ) : t.descarga ? (
-                <a
-                  href={t.descarga}
-                  download
-                  className={estilosBoton("contorno", "w-full")}
-                >
+              ) : (
+                <a href={t.descarga} download className={estilosBoton("contorno", "w-full")}>
                   {t.boton}
                 </a>
-              ) : (
-                <span
-                  aria-disabled="true"
-                  className={estilosBoton("contorno", "w-full cursor-not-allowed opacity-60")}
-                >
-                  {t.boton}
-                </span>
               )}
             </div>
           </li>
         ))}
       </ul>
 
-      {hayPendientes && (
-        <p className="mt-4 text-center text-sm">
-          <Relleno texto={pendiente} />
-        </p>
-      )}
     </div>
   );
 }

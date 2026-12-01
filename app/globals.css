@@ -7,11 +7,12 @@
 */
 @theme {
   --color-oscuro: #0f3d4c; /* azul petróleo oscuro (la "oscuridad"): títulos y fondos densos */
-  --color-azul: #176f81; /* azul petróleo medio: color principal de botones y enlaces */
+  --color-azul: #166979; /* azul petróleo medio: color principal de botones y enlaces */
   --color-turquesa: #3cc1b0; /* turquesa luminoso (la "luz") */
   --color-naranja: #ff8f5a; /* acento cálido */
   --color-fondo: #fff6ee; /* crema suave de fondo */
   --color-texto: #16323b; /* texto: petróleo casi negro */
+  --color-error: #9b1c1c; /* mensajes de error */
 }
 
 /*
@@ -70,5 +71,46 @@ body {
   [aria-disabled="true"],
   button:disabled {
     cursor: not-allowed;
+  }
+}
+
+@layer base {
+  /* Foco visible sobre fondos claros y oscuros. */
+  :focus-visible {
+    outline: 3px solid #a4461a;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #fff;
+  }
+  ::selection {
+    background: var(--color-naranja);
+    color: var(--color-oscuro);
+  }
+  input,
+  textarea {
+    caret-color: var(--color-azul);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Enlaces del pie: área táctil de 44 px. */
+  footer a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

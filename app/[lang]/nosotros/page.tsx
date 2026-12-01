@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { profesionales } from "@/config/profesionales";
 import { getDictionary, isLocale } from "@/lib/i18n";
-import { tituloPagina } from "@/lib/metadata";
+import { metadatosPagina } from "@/lib/metadata";
 import ProfessionalCard from "@/components/ProfessionalCard";
 import Seccion from "@/components/Seccion";
 
@@ -19,7 +19,7 @@ const iconos = [
 ];
 
 export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return tituloPagina(params, (t) => t.nav.nosotros);
+  return metadatosPagina(params, "/nosotros", (t) => t.nav.nosotros, (t) => t.nosotros.quienes.texto);
 }
 
 export default async function Nosotros({
@@ -40,19 +40,20 @@ export default async function Nosotros({
           <h1 className="font-editorial text-3xl text-oscuro sm:text-5xl">
             {n.quienes.titulo}
           </h1>
-          <p className="mt-6 text-lg text-texto/80">{n.quienes.texto}</p>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-texto/80">{n.quienes.texto}</p>
         </div>
       </Seccion>
 
       {/* 2. Manifiesto: bloque visual con mucho espacio */}
       <section className="bg-gradient-to-br from-oscuro to-azul text-white">
-        <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:py-28">
-          <h2 className="mb-8 text-sm font-semibold uppercase tracking-widest opacity-90">
-            {n.manifiesto.titulo}
-          </h2>
-          <p className="font-editorial text-xl leading-relaxed sm:text-2xl">
-            {n.manifiesto.texto}
-          </p>
+        <div className="mx-auto max-w-2xl px-4 py-16 sm:py-24">
+          <h2 className="mb-8 font-editorial text-3xl sm:text-4xl">{n.manifiesto.titulo}</h2>
+          {/* Una frase por línea, para que se pueda leer con calma. */}
+          <div className="flex flex-col gap-4 text-lg leading-relaxed sm:text-xl">
+            {n.manifiesto.texto.split(/(?<=\.)\s+/).map((frase) => (
+              <p key={frase}>{frase}</p>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -116,7 +117,7 @@ export default async function Nosotros({
 
       {/* 6. Quién te acompaña: hoy solo Juan Pablo, lista para sumar más */}
       <Seccion titulo={n.acompana.titulo} fondo="suave">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-wrap justify-center gap-6 *:w-full *:max-w-md">
           {profesionales.map((p) => (
             <ProfessionalCard key={p.id} lang={lang} t={t} profesional={p} />
           ))}

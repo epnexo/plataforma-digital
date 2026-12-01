@@ -1,7 +1,9 @@
+import { isPlaceholder } from "@/lib/i18n";
 import Link from "next/link";
 import { site } from "@/config/site";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { Correo, NumeroWhatsApp } from "./DatosContacto";
+import Marca from "./Marca";
 import Enlace from "./EnlaceExterno";
 
 export default function Footer({
@@ -32,7 +34,10 @@ export default function Footer({
     <footer className="bg-oscuro text-white">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="text-xl font-bold">{site.name}</p>
+          <p className="flex items-center gap-2 font-editorial text-xl">
+            <Marca className="h-9 w-9 rounded-[10px] ring-1 ring-white/30" />
+            {site.name}
+          </p>
           <p className="mt-2 max-w-xs text-sm opacity-90">{t.marca.lema}</p>
         </div>
 
@@ -40,7 +45,7 @@ export default function Footer({
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide opacity-70">
             {t.pie.menu}
           </p>
-          <ul className="flex flex-col gap-2 text-sm">
+          <ul className="flex flex-col text-sm">
             {menu.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="hover:text-turquesa hover:underline">
@@ -55,22 +60,24 @@ export default function Footer({
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide opacity-70">
             {t.pie.redes}
           </p>
-          <ul className="flex flex-col gap-2 text-sm">
+          <ul className="flex flex-col text-sm">
             <li>
               <Enlace nombre="Instagram" url={site.links.instagram} />
             </li>
             <li>
               <Enlace nombre="Facebook" url={site.links.facebook} />
             </li>
-            <li>
-              <Enlace nombre="TikTok" url={site.links.tiktok} />
-            </li>
+            {!isPlaceholder(site.links.tiktok) && (
+              <li>
+                <Enlace nombre="TikTok" url={site.links.tiktok} />
+              </li>
+            )}
           </ul>
 
           <p className="mb-3 mt-6 text-sm font-semibold uppercase tracking-wide opacity-70">
             {t.pie.contacto}
           </p>
-          <ul className="flex flex-col gap-2 text-sm">
+          <ul className="flex flex-col text-sm">
             <li>
               {t.pie.correo}: <Correo />
             </li>
@@ -84,7 +91,7 @@ export default function Footer({
           <p className="mb-3 text-sm font-semibold uppercase tracking-wide opacity-70">
             {t.pie.legal}
           </p>
-          <ul className="flex flex-col gap-2 text-sm">
+          <ul className="flex flex-col text-sm">
             {legales.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="hover:text-turquesa hover:underline">

@@ -2,13 +2,13 @@ import { notFound } from "next/navigation";
 import { recursos } from "@/config/recursos";
 import { fotoExiste } from "@/lib/fotos";
 import { getDictionary, isLocale } from "@/lib/i18n";
-import { tituloPagina } from "@/lib/metadata";
+import { metadatosPagina } from "@/lib/metadata";
 import Button from "@/components/Button";
 import RecursosLista, { type TarjetaRecurso } from "@/components/RecursosLista";
 import Seccion from "@/components/Seccion";
 
 export function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
-  return tituloPagina(params, (t) => t.nav.recursos);
+  return metadatosPagina(params, "/recursos", (t) => t.nav.recursos, (t) => t.recursos.texto);
 }
 
 export default async function Recursos({
@@ -21,7 +21,12 @@ export default async function Recursos({
   const t = getDictionary(lang);
   const r = t.recursos;
 
-  const tarjetas: TarjetaRecurso[] = recursos.map((rec) => {
+  // Una guía sin su PDF todavía no se publica.
+  const publicados = recursos.filter(
+    (rec) => rec.tipo === "test" || (rec.archivo && fotoExiste(rec.archivo)),
+  );
+
+  const tarjetas: TarjetaRecurso[] = publicados.map((rec) => {
     const textos = r.items[rec.id];
     return {
       id: rec.id,
@@ -30,8 +35,7 @@ export default async function Recursos({
       linea: textos.linea,
       boton: textos.boton,
       etiquetas: rec.etiquetas.map((e) => t.etiquetas[e]),
-      // La guía se puede descargar cuando su PDF ya está subido a /public/docs/
-      descarga: rec.archivo && fotoExiste(rec.archivo) ? rec.archivo : undefined,
+      descarga: rec.archivo,
     };
   });
 
@@ -42,7 +46,7 @@ export default async function Recursos({
           <h1 className="font-editorial text-3xl text-oscuro sm:text-5xl">
             {r.titulo}
           </h1>
-          <p className="mt-4 text-lg text-texto/80">{r.texto}</p>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-texto/80">{r.texto}</p>
         </div>
       </Seccion>
 
@@ -51,7 +55,6 @@ export default async function Recursos({
           tarjetas={tarjetas}
           filtros={r.filtros}
           tipos={r.tipos}
-          pendiente={r.pendiente}
         />
         <p className="mt-8 text-center text-xs text-texto/70">{r.aviso}</p>
       </Seccion>

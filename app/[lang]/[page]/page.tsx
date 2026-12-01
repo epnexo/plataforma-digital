@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BotonRegresar from "@/components/BotonRegresar";
 import { getDictionary, isLocale, locales, pageSlugs } from "@/lib/i18n";
+import { metadatos } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -30,8 +31,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, page } = await params;
   if (!isLocale(lang)) return {};
-  const titulo = (getDictionary(lang).paginas as Record<string, string>)[page];
-  return titulo ? { title: titulo } : {};
+  const t = getDictionary(lang);
+  const titulo = (t.paginas as Record<string, string>)[page];
+  const doc = (t.textosLegales.documentos as Record<string, Documento>)[page];
+  return titulo ? metadatos(lang, `/${page}`, titulo, doc?.intro ?? titulo) : {};
 }
 
 // Páginas legales: muestra el texto de content (clave "textosLegales") si ya existe.
