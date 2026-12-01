@@ -361,7 +361,7 @@
       "consentimiento": "the informed consent",
       "cancelacion": "the cancellation policy",
       "continuar": "Continue to payment",
-      "whatsappError": "Enter a valid WhatsApp number, digits only. Example: +61 400 123 456."
+      "whatsappError": "Enter a valid WhatsApp number: 7 to 15 digits, no letters. Example: +61 400 123 456."
     },
     "pago": {
       "titulo": "Pay for your first session",

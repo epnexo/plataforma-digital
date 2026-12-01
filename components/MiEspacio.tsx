@@ -207,9 +207,6 @@ export default function MiEspacio({
                 {t.inicio.reprogramar}
               </BotonEnlace>
             </div>
-            <p className="text-xs">
-              <Relleno texto={t.inicio.meet} /> · <Relleno texto={site.links.agendaMiembro} />
-            </p>
           </div>
         )}
 
@@ -229,7 +226,7 @@ export default function MiEspacio({
                         ? "border-azul bg-azul text-white"
                         : i < t.proceso.etapaIndice
                           ? "border-turquesa bg-turquesa/15 text-oscuro"
-                          : "border-oscuro/15 text-texto/60"
+                          : "border-oscuro/15 text-texto/75"
                     }`}
                   >
                     {e}

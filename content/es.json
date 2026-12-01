@@ -361,7 +361,7 @@
       "consentimiento": "el consentimiento informado",
       "cancelacion": "la política de cancelación",
       "continuar": "Continuar al pago",
-      "whatsappError": "Escribe un número de WhatsApp válido, solo con números. Ejemplo: +57 300 123 4567."
+      "whatsappError": "Escribe un número de WhatsApp válido, de 7 a 15 dígitos y sin letras. Ejemplo: +57 300 123 4567."
     },
     "pago": {
       "titulo": "Paga tu primera cita",
